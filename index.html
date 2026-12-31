@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shivani Reddy · GitHub Dashboard</title>
+<style>
+  :root{color-scheme:dark;--bg:#251f2d;--side:#1b1721;--card:#1d1824;--line:#41354d;--ink:#fbf5ff;--muted:#c0b3cb;--accent:#d7abfb;--soft:#33273d}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eadbf8;color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:clamp(14px,4vw,62px)}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .shell{max-width:1480px;margin:auto;background:var(--bg);border:1px solid #493550;border-radius:29px;box-shadow:0 24px 55px #55356b40;overflow:hidden}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 27px;border-bottom:1px solid var(--line);background:#231b2c}
+  .identity{font-weight:760;letter-spacing:-.02em;display:flex;align-items:center;gap:11px}
+  .mark{display:grid;place-items:center;color:#261c2e;background:#d8aff5;border-radius:10px;width:36px;height:36px;font-size:14px;font-weight:850}
+  .external{color:var(--accent);font-weight:650}
+  .layout{display:grid;grid-template-columns:minmax(210px,24%) minmax(0,1fr)}
+  aside{background:var(--side);padding:30px clamp(18px,3vw,36px);border-right:1px solid var(--line)}
+  .portrait{width:100%;max-width:240px;aspect-ratio:1;border-radius:22px;object-fit:cover;display:block;margin-bottom:20px}
+  h1,h2,h3,p{margin:0}
+  h1{font-size:clamp(21px,2.3vw,34px);line-height:1.08;letter-spacing:-.04em}
+  .handle{display:block;color:var(--accent);margin:8px 0 14px}
+  .bio{color:var(--muted);font-size:14px}
+  .follow{display:block;padding:10px 12px;text-align:center;margin:20px 0 27px;border-radius:10px;background:#ce9fed;color:#23182b;font-weight:760}
+  .skillset{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{background:var(--soft);color:#f2e4fb;border:1px solid #584268;padding:3px 8px;border-radius:6px;font-size:11px}
+  main{padding:20px clamp(17px,3vw,38px) 30px;min-width:0}
+  nav{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  nav a{color:var(--muted);padding:6px 0 10px;font-size:14px}
+  nav a:first-child{color:var(--ink);border-bottom:2px solid #c18be9}
+  nav a:hover,.external:hover,.handle:hover{text-decoration:underline}
+  .banner{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 18px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .stat{background:var(--card);border:1px solid #493751;border-radius:13px;padding:11px;display:flex;align-items:center;gap:10px}
+  .stat:hover,.repo:hover{border-color:#cb9aef}
+  .stat-icon{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--tint);color:#211629;font-weight:800}
+  .stat-label{display:block;font-size:12px;color:var(--muted);line-height:1.25}
+  .stat strong{font-size:21px}
+  .section{margin-top:27px}
+  .section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+  h2{font-size:19px;letter-spacing:-.02em}
+  .repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .repo{border:1px solid #493751;border-radius:14px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .thumbnail{display:grid;place-items:center;align-self:start;width:55px;height:45px;border-radius:9px;background:#352343;color:#e8b5ff;font-size:21px;font-weight:800;letter-spacing:-.1em}
+  .repo:nth-child(2) .thumbnail{background:#292947;color:#bdbfff}
+  .repo:nth-child(3) .thumbnail{background:#233930;color:#9ee5d9}
+  .repo h3{font-size:15px;line-height:1.25}
+  .repo p{color:var(--muted);font-size:12px;flex:1}
+  .language{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .language::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--dot,#f6d071)}
+  .calendar{border:1px solid #493751;border-radius:14px;background:var(--card);padding:13px 15px}
+  .calendar-scroll{overflow-x:auto;padding:5px 0 9px}
+  .calendar-inner{min-width:640px}
+  .months,.days{display:grid;grid-template-columns:repeat(53,1fr);gap:3px}
+  .months{color:var(--muted);font-size:10px;margin-bottom:6px}
+  .day{aspect-ratio:1;border-radius:3px;background:var(--tone,#332a3b)}
+  .level-1{--tone:#6c467e}.level-2{--tone:#a15cc0}.level-3{--tone:#c980ed}.level-4{--tone:#edbaff}
+  .legend{display:flex;gap:5px;align-items:center;color:var(--muted);font-size:11px}
+  .legend .day{width:10px}
+  .snapshot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);margin-top:10px;font-size:11px}
+  @media(max-width:1000px){.stat-icon{display:none}.repos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:700px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:100px 1fr;gap:10px 14px}.portrait{margin:0;grid-row:span 2}.follow{margin:0}.skills{grid-column:1/-1}.snapshot{flex-wrap:wrap}}
+  @media(max-width:400px){.stats{grid-template-columns:repeat(2,1fr)}.repos{grid-template-columns:1fr}.external{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="identity" href="https://github.com/ShivaniReddy-4"><span class="mark" aria-hidden="true">SR</span> Shivani Reddy</a><a class="external" href="https://github.com/ShivaniReddy-4">Open on GitHub ↗</a></header>
+<div class="layout">
+<aside>
+  <img class="portrait" width="240" height="240" src="https://avatars.githubusercontent.com/u/265337550?v=4" alt="Shivani Reddy’s GitHub profile picture">
+  <div><h1>Kondla Shivani Reddy</h1><a class="handle" href="https://github.com/ShivaniReddy-4">@ShivaniReddy-4</a><p class="bio">B.Tech student in Artificial Intelligence and Machine Learning. Builds Python apps and Flutter web interfaces.</p></div>
+  <a class="follow" href="https://github.com/ShivaniReddy-4">Follow on GitHub ↗</a>
+  <div class="skills"><h2>Skills</h2><div class="skillset"><span class="tag">Python</span><span class="tag">C</span><span class="tag">Dart</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Streamlit</span><span class="tag">Flutter</span><span class="tag">SQLite</span></div></div>
+</aside>
+<main id="overview">
+  <nav aria-label="Dashboard"><a href="#overview">Overview</a><a href="#repositories">Repositories</a><a href="#activity">Activity</a></nav>
+  <img class="banner" src="hyderabad-banner.png" width="2172" height="724" alt="Pixel-art coding desk overlooking Hyderabad during a moonlit rainstorm">
+  <div class="stats" aria-label="GitHub profile statistics">
+    <a class="stat" href="https://github.com/ShivaniReddy-4?tab=repositories"><span class="stat-icon" style="--tint:#b9a9f7" aria-hidden="true">▤</span><span><span class="stat-label">Repositories</span><strong>4</strong></span></a>
+    <a class="stat" href="https://github.com/ShivaniReddy-4?tab=stars"><span class="stat-icon" style="--tint:#f199be" aria-hidden="true">☆</span><span><span class="stat-label">Starred</span><strong>2</strong></span></a>
+    <a class="stat" href="https://github.com/ShivaniReddy-4?tab=followers"><span class="stat-icon" style="--tint:#8dd3eb" aria-hidden="true">●</span><span><span class="stat-label">Followers</span><strong>0</strong></span></a>
+    <a class="stat" href="https://github.com/ShivaniReddy-4?tab=following"><span class="stat-icon" style="--tint:#92dcba" aria-hidden="true">+</span><span><span class="stat-label">Following</span><strong>0</strong></span></a>
+  </div>
+  <section id="repositories" class="section">
+    <div class="section-head"><h2>Featured repositories</h2><a class="external" href="https://github.com/ShivaniReddy-4?tab=repositories">View all ↗</a></div>
+    <div class="repos">
+      <a class="repo" href="https://github.com/ShivaniReddy-4/ExpenseWise"><span class="thumbnail" aria-hidden="true">◔</span><h3>ExpenseWise</h3><p>Track expenses, set a monthly budget, and review spending trends.</p><span class="language">Python · Streamlit</span></a>
+      <a class="repo" href="https://github.com/ShivaniReddy-4/ML-Model-Performance-Analysis"><span class="thumbnail" aria-hidden="true">▂▅▇</span><h3>ML Model Performance</h3><p>Compares three California Housing regressors. Random forest reached a test R² of 0.8046.</p><span class="language">Python · scikit-learn</span></a>
+      <a class="repo" href="https://github.com/ShivaniReddy-4/banking-dashboard"><span class="thumbnail" aria-hidden="true">▱</span><h3>NovaBank</h3><p>Flutter banking dashboard with fictional balances and transactions.</p><span class="language" style="--dot:#78d6e9">Dart · Flutter</span></a>
+    </div>
+  </section>
+  <section id="activity" class="section">
+    <div class="section-head"><h2>19 contributions in the last year</h2></div>
+    <div class="calendar">
+      <div class="calendar-scroll">
+        <div class="calendar-inner" role="img" aria-label="Contribution calendar showing activity in March, November and December 2026">
+          <div class="months" id="months" aria-hidden="true"></div>
+          <div class="days" id="days" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="legend" aria-label="Contribution intensity from less to more">Less <span class="day"></span><span class="day level-1"></span><span class="day level-2"></span><span class="day level-3"></span><span class="day level-4"></span> More</div>
+    </div>
+    <div class="snapshot"><span>Public GitHub snapshot · Dec 31, 2026</span><a class="external" href="https://github.com/ShivaniReddy-4#js-contribution-activity-description">View live activity ↗</a></div>
+  </section>
+</main>
+</div>
+</div>
+<script>
+  const contributionLevels = new Map([
+    ['2026-03-03', 1], ['2026-03-04', 2], ['2026-03-10', 2],
+    ['2026-03-14', 2], ['2026-03-28', 1], ['2026-11-10', 4], ['2026-12-30', 2],
+  ]);
+  const start = Date.UTC(2025, 11, 28);
+  const end = '2026-12-31';
+  const dayMs = 86400000;
+  const monthNames = new Intl.DateTimeFormat('en', {month:'short', timeZone:'UTC'});
+  const monthLabels = document.getElementById('months');
+  const calendar = document.getElementById('days');
+  for (let index = 0; index < 371; index++) {
+    const date = new Date(start + index * dayMs);
+    const iso = date.toISOString().slice(0, 10);
+    if (iso > end) break;
+    const column = Math.floor(index / 7) + 1;
+    if (date.getUTCDate() === 1) {
+      const label = document.createElement('span');
+      label.textContent = monthNames.format(date);
+      label.style.gridColumn = column;
+      monthLabels.append(label);
+    }
+    const day = document.createElement('span');
+    const level = contributionLevels.get(iso) ?? 0;
+    day.className = 'day level-' + level;
+    day.style.gridColumn = column;
+    day.style.gridRow = index % 7 + 1;
+    day.title = iso + (level ? ' · Contributions recorded' : ' · No contributions');
+    calendar.append(day);
+  }
+</script>
+</body>
+</html>
